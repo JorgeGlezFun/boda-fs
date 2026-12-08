@@ -421,10 +421,9 @@ export default function Confirmacion() {
         -----------------------------------------------------
         */
 
-        console.log("Enviando formulario a Google Forms");
-        console.log("Iframe:", document.querySelector(
-            'iframe[name="google-form-hidden-iframe"]'
-        ));
+        console.log("Iniciando envío:", new Date().toLocaleTimeString());
+
+        googleForm.submit();
 
         googleForm.submit();
 
@@ -1519,7 +1518,10 @@ export default function Confirmacion() {
     name="google-form-hidden-iframe"
     title="Google Forms"
     onLoad={() => {
-        console.log("Google Forms iframe cargado");
+        console.log(
+            "Iframe cargado:",
+            new Date().toLocaleTimeString()
+        );
     }}
     style={{
         position: "absolute",
