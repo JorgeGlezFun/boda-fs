@@ -1,62 +1,54 @@
-# 💍 Boda FS
+# 💍 Boda Yeray & Laura
 
-Aplicación web desarrollada con **React** y **Vite** para una invitación de boda digital e interactiva.
+Invitación digital de boda desarrollada para celebrar un día muy especial: el enlace de **Yeray y Laura**, el 24 de abril de 2027.
 
-El objetivo del proyecto fue crear una experiencia elegante y fluida en la que los invitados pudieran consultar toda la información del evento desde cualquier dispositivo, incorporando animaciones, música y una navegación basada en el desplazamiento.
+El proyecto consiste en una página web diseñada para compartir con los invitados toda la información relacionada con la celebración, mediante una experiencia visual cuidada, moderna y adaptada a dispositivos móviles.
 
-## 🌐 Sitio web
+🌐 **Web:** [www.bodayeraylaura.com](https://www.bodayeraylaura.com/)
 
-**https://www.bodayeraylaura.com**
+📂 **Repositorio:** [JorgeGlezFun/boda-fs](https://github.com/JorgeGlezFun/boda-fs)
 
-## ✨ Funcionalidades
+---
 
-* Pantalla de bienvenida animada.
-* Presentación de los novios.
-* Cuenta atrás hasta el día de la boda.
-* Información del evento.
-* Ubicación de la celebración.
-* Música de fondo con control de reproducción.
-* Animaciones sincronizadas con el desplazamiento.
-* Diseño responsive para móviles y escritorio.
+## 🛠️ Tecnologías utilizadas
 
-## 🛠️ Tecnologías
+- **React 19:** desarrollo de interfaces mediante componentes.
+- **Vite 8:** entorno de desarrollo y herramienta de construcción.
+- **Tailwind CSS 4:** diseño y estilos mediante clases de utilidad.
+- **Framer Motion:** animaciones y transiciones.
+- **Lucide React:** biblioteca de iconos.
+- **JavaScript (ES6+):** lógica y funcionalidades de la aplicación.
 
-* React
-* Vite
-* JavaScript
-* HTML5
-* CSS3
+## ✨ Características del proyecto
 
-## 📂 Estructura del proyecto
+- Diseño responsive, adaptado a dispositivos móviles, tablets y escritorio.
+- Interfaz visual personalizada para la temática de la boda.
+- Animaciones y transiciones para mejorar la experiencia de usuario.
+- Estructura basada en componentes reutilizables.
+- Optimización de recursos mediante Vite para su publicación en producción.
 
-```text id="4cjlwm"
-src/
-├── assets/
-├── components/
-│   ├── Hero/
-│   ├── Countdown/
-│   ├── Date/
-│   ├── Location/
-│   ├── FinalMessage/
-│   └── SoundButton/
-├── hooks/
-├── App.jsx
-└── main.jsx
+## 📁 Estructura del proyecto
+
+```text
+boda-fs/
+├── public/             # Recursos estáticos
+├── src/                # Código fuente de la aplicación
+├── index.html          # Documento HTML principal
+├── package.json        # Dependencias y scripts
+├── vite.config.js      # Configuración de Vite
+├── eslint.config.js    # Configuración de ESLint
+├── .gitignore          # Archivos excluidos de Git
+└── README.md           # Documentación del proyecto
 ```
-
-## 🎯 Objetivos del proyecto
-
-Este proyecto fue desarrollado con el propósito de crear una invitación digital personalizada, priorizando:
-
-* Una experiencia de usuario atractiva.
-* Animaciones fluidas.
-* Código organizado mediante componentes reutilizables.
-* Adaptación a dispositivos móviles.
-* Alto rendimiento mediante Vite.
 
 ## 👨‍💻 Autor
 
 **Jorge González**
 
-GitHub: https://github.com/JorgeGlezFun
+Desarrollador web.
 
+- GitHub: [@JorgeGlezFun](https://github.com/JorgeGlezFun)
+
+---
+
+*Desarrollado con ❤️ para Yeray & Laura.*
