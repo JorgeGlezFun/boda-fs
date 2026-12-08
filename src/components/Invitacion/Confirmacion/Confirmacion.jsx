@@ -1251,6 +1251,7 @@ export default function Confirmacion() {
                                 className="
                                     flex
                                     flex-col
+                                    justify-between
                                     gap-6 sm:gap-2
                                     w-full
                                 "
@@ -1314,7 +1315,7 @@ export default function Confirmacion() {
                                         tracking-widest
                                     "
                                 >
-                                    ¿Necesitas autobús?
+                                    ¿Necesitas autobús? (Desde Hinojos)
                                 </label>
 
                                 <div
@@ -1520,9 +1521,3 @@ export default function Confirmacion() {
         </motion.section>
     );
 }
-
-// Meter bordes difusos entre imagenes.
-// Ajustar fondos de los componentes
-// Cambiar orden de componentes
-// Comprobar version de producción
-// Ajustar animaciones que se hayan olvidado de añadir

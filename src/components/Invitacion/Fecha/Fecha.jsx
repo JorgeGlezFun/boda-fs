@@ -4,7 +4,7 @@ export default function Fecha() {
     return (
         <motion.section
             id="fecha"
-            className="flex items-center justify-center h-fit py-10"
+            className="flex items-center justify-center h-fit pb-30 sm:py-10"
         >
             <motion.div
                 className="
@@ -13,7 +13,7 @@ export default function Fecha() {
                     py-4
                     rounded-full
                     bg-[#526B5D]
-                    font-baskervville text-4xl
+                    font-baskervville text-4xl sm:text-4xl
                     overflow-hidden
                     text-white
                 "
@@ -38,7 +38,7 @@ export default function Fecha() {
                 </motion.div>
 
                 <motion.p
-                    className="text-5xl font-libre-baskerville "
+                    className="text-6xl font-libre-baskerville "
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
@@ -48,7 +48,7 @@ export default function Fecha() {
                 </motion.p>
 
                 <motion.div
-                    className="flex flex-col items-center justify-center px-2 font-libre-baskerville text-4xl"
+                    className="flex flex-col items-center justify-center px-2 font-libre-baskerville"
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
