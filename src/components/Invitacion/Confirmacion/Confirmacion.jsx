@@ -422,8 +422,14 @@ export default function Confirmacion() {
         */
 
         console.log("Iniciando envío:", new Date().toLocaleTimeString());
-
-        googleForm.submit();
+        console.log("Datos enviados a Google:", 
+            Object.fromEntries(
+                [...googleForm.elements].map(input => [
+                    input.name,
+                    input.value
+                ])
+            )
+        );
 
         googleForm.submit();
 
