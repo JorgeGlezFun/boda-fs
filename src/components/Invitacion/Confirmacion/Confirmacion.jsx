@@ -1510,14 +1510,20 @@ export default function Confirmacion() {
             {/* =====================================================
                 IFRAME OCULTO PARA GOOGLE FORMS
             ===================================================== */}
-
-            <iframe
-                name="google-form-hidden-iframe"
-                title="Google Forms"
-                style={{
-                    display: "none",
-                }}
-            />
+<iframe
+    name="google-form-hidden-iframe"
+    title="Google Forms"
+    aria-hidden="true"
+    tabIndex={-1}
+    style={{
+        position: "absolute",
+        width: "1px",
+        height: "1px",
+        border: "0",
+        opacity: 0,
+        pointerEvents: "none",
+    }}
+/>
         </motion.section>
     );
 }
