@@ -135,6 +135,7 @@ export default function SoundButton() {
                     toggleMusic();
                 }}
                 className="
+                    pointer-events-auto
                     fixed
                     right-4
                     top-4
