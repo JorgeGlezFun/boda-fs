@@ -627,6 +627,7 @@ Error generating stack: `+e.message+`
                                 disabled:opacity-50
                                 disabled:cursor-not-allowed
                             `,children:g?`Enviando...`:`Confirmar asistencia`})]})})]})}var sf=`/assets/audio_invitacion-DZ_4LEZV.mp3`;function cf(){let e=(0,b.useRef)(null),t=(0,b.useRef)(null),[n,r]=(0,b.useState)(!1),i=(n,r,i,a)=>{t.current&&cancelAnimationFrame(t.current);let o=performance.now(),s=c=>{let l=Math.min((c-o)/i,1),u=n+(r-n)*l;e.current&&(e.current.volume=u),l<1?t.current=requestAnimationFrame(s):(t.current=null,a&&a())};t.current=requestAnimationFrame(s)},a=async()=>{let t=e.current;if(t)try{t.loop=!0,t.volume=0,await t.play(),i(0,.5,1500),r(!0)}catch{console.log(`Autoplay bloqueado por el navegador.`)}},o=()=>{let t=e.current;if(!t)return;let n=t.volume;i(n,0,800,()=>{t.pause(),r(!1)})},s=()=>{n?o():a()};return(0,b.useEffect)(()=>{a();let r=()=>{e.current&&n||a()};return window.addEventListener(`pointerdown`,r,{once:!0}),()=>{window.removeEventListener(`pointerdown`,r),t.current&&cancelAnimationFrame(t.current)}},[]),(0,H.jsxs)(H.Fragment,{children:[(0,H.jsx)(`audio`,{ref:e,src:sf,preload:`auto`,loop:!0}),(0,H.jsx)(`button`,{type:`button`,onPointerDown:e=>{e.stopPropagation()},onClick:e=>{e.stopPropagation(),s()},className:`
+                    pointer-events-auto
                     fixed
                     right-4
                     top-4
