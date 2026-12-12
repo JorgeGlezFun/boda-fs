@@ -12,7 +12,7 @@ import SoundButton from "./components/Invitacion/SoundButton/SoundButton";
 function App() {
     
     return (
-        <main className="bg-[#F3EFE4] overflow-hidden pointer-none">   
+        <main className="bg-[#F3EFE4] overflow-hidden pointer-events-none select-none">   
             <SoundButton />
             <div>
                 <Inicio />

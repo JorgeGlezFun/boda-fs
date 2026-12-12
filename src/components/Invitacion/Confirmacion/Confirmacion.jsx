@@ -77,6 +77,48 @@ async function searchSpotifyTracks(query) {
 }
 
 /* =========================================================
+   GOOGLE FORMS - ENVÍO
+========================================================= */
+
+/*
+Envía los datos a Google Forms con fetch en modo "no-cors".
+
+- La respuesta es opaca (no se puede leer), pero la promesa solo se
+  resuelve cuando la petición ha terminado de verdad y se rechaza si
+  hay un fallo de red o un timeout. Así sabemos si ha llegado.
+- credentials: "omit" evita problemas de cookies de terceros en móvil.
+- Se reintenta automáticamente para redes lentas/inestables.
+*/
+async function postGoogleForm(body, reintentos = 2) {
+    for (let intento = 0; intento <= reintentos; intento++) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 20000);
+
+        try {
+            await fetch(GOOGLE_FORM_URL, {
+                method: "POST",
+                mode: "no-cors",
+                credentials: "omit",
+                body,
+                signal: controller.signal,
+            });
+
+            return;
+        } catch (error) {
+            if (intento === reintentos) {
+                throw error;
+            }
+
+            await new Promise((resolve) =>
+                setTimeout(resolve, 1500)
+            );
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+}
+
+/* =========================================================
    COMPONENTE
 ========================================================= */
 
@@ -114,6 +156,9 @@ export default function Confirmacion() {
 
     const [enviado, setEnviado] =
         useState(false);
+
+    const [errorEnvio, setErrorEnvio] =
+        useState("");
 
     /* =====================================================
        ACOMPAÑANTES
@@ -255,21 +300,21 @@ export default function Confirmacion() {
        SUBMIT
     ===================================================== */
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault();
 
         if (enviando) {
             return;
         }
 
-        setEnviando(true);
-
         /*
         -----------------------------------------------------
-        Convertimos los valores del formulario a los textos
-        exactos que utiliza Google Forms.
+        Leemos los valores del formulario ANTES de cualquier
+        await, porque después el DOM puede haber cambiado.
         -----------------------------------------------------
         */
+
+        const form = event.target;
 
         const menuValues = {
             "": "Sin preferencia",
@@ -280,97 +325,69 @@ export default function Confirmacion() {
         };
 
         const busValue =
-            event.target.bus.value === "si"
+            form.bus.value === "si"
                 ? "Sí"
                 : "No";
 
         /*
         -----------------------------------------------------
-        Creamos un formulario temporal que se enviará al
-        endpoint formResponse de Google Forms.
+        Construimos el cuerpo (x-www-form-urlencoded) con los
+        textos exactos que utiliza Google Forms.
         -----------------------------------------------------
         */
 
-        const googleForm =
-            document.createElement("form");
+        const body = new URLSearchParams();
 
-        googleForm.method = "POST";
-        googleForm.action = GOOGLE_FORM_URL;
-        googleForm.target =
-            "google-form-hidden-iframe";
+        body.append(
+            GOOGLE_FORM_ENTRIES.nombre,
+            form.nombre.value
+        );
 
-        googleForm.style.display = "none";
+        body.append(
+            GOOGLE_FORM_ENTRIES.apellidos,
+            form.apellidos.value
+        );
 
-        /*
-        -----------------------------------------------------
-        DATOS PRINCIPALES
-        -----------------------------------------------------
-        */
+        body.append(
+            GOOGLE_FORM_ENTRIES.vieneAcompanado,
+            vieneAcompanado === "si" ? "Sí" : "No"
+        );
 
-        const formData = {
-            [GOOGLE_FORM_ENTRIES.nombre]:
-                event.target.nombre.value,
+        body.append(
+            GOOGLE_FORM_ENTRIES.numeroAcompanantes,
+            vieneAcompanado === "si"
+                ? numeroAcompanantes
+                : ""
+        );
 
-            [GOOGLE_FORM_ENTRIES.apellidos]:
-                event.target.apellidos.value,
+        body.append(
+            GOOGLE_FORM_ENTRIES.cancion,
+            selectedSong
+                ? `${selectedSong.name} — ${selectedSong.artist}`
+                : ""
+        );
 
-            [GOOGLE_FORM_ENTRIES.vieneAcompanado]:
-                vieneAcompanado === "si"
-                    ? "Sí"
-                    : "No",
+        body.append(
+            GOOGLE_FORM_ENTRIES.menu,
+            menuValues[form.menu.value] ||
+                "Sin preferencia"
+        );
 
-            [GOOGLE_FORM_ENTRIES.numeroAcompanantes]:
-                vieneAcompanado === "si"
-                    ? numeroAcompanantes
-                    : "",
+        body.append(
+            GOOGLE_FORM_ENTRIES.autobus,
+            busValue
+        );
 
-            [GOOGLE_FORM_ENTRIES.cancion]:
-                selectedSong
-                    ? `${selectedSong.name} — ${selectedSong.artist}`
-                    : "",
-
-            [GOOGLE_FORM_ENTRIES.menu]:
-                menuValues[
-                    event.target.menu.value
-                ] || "Sin preferencia",
-
-            [GOOGLE_FORM_ENTRIES.autobus]:
-                busValue,
-
-            [GOOGLE_FORM_ENTRIES.informacion]:
-                event.target.informacion.value,
-        };
-
-        /*
-        -----------------------------------------------------
-        Añadimos los datos principales.
-        -----------------------------------------------------
-        */
-
-        Object.entries(formData).forEach(
-            ([name, value]) => {
-                const input =
-                    document.createElement(
-                        "input"
-                    );
-
-                input.type = "hidden";
-                input.name = name;
-                input.value = value;
-
-                googleForm.appendChild(input);
-            }
+        body.append(
+            GOOGLE_FORM_ENTRIES.informacion,
+            form.informacion.value
         );
 
         /*
         -----------------------------------------------------
         ACOMPAÑANTES 1-6
-        -----------------------------------------------------
 
-        Cada acompañante se envía como:
-
-        Nombre Apellidos
-
+        Cada acompañante se envía como "Nombre Apellidos".
         Si hay menos de 6, los restantes se envían vacíos.
         -----------------------------------------------------
         */
@@ -392,63 +409,33 @@ export default function Confirmacion() {
                         }`.trim();
                 }
 
-                const input =
-                    document.createElement(
-                        "input"
-                    );
-
-                input.type = "hidden";
-                input.name = entryName;
-                input.value = nombreCompleto;
-
-                googleForm.appendChild(input);
+                body.append(entryName, nombreCompleto);
             }
         );
 
         /*
         -----------------------------------------------------
-        Añadimos el formulario temporal al DOM.
+        Enviamos y esperamos a que la petición termine.
+        Solo mostramos el mensaje de éxito si ha ido bien.
         -----------------------------------------------------
         */
 
-        document.body.appendChild(
-            googleForm
-        );
+        setEnviando(true);
+        setErrorEnvio("");
 
-        /*
-        -----------------------------------------------------
-        Enviamos a Google Forms.
-        -----------------------------------------------------
-        */
+        try {
+            await postGoogleForm(body);
 
-        console.log("Iniciando envío:", new Date().toLocaleTimeString());
-        console.log("Datos enviados a Google:", 
-            Object.fromEntries(
-                [...googleForm.elements].map(input => [
-                    input.name,
-                    input.value
-                ])
-            )
-        );
-
-        googleForm.submit();
-
-        /*
-        -----------------------------------------------------
-        Google Forms recibe el formulario en segundo plano
-        mediante el iframe oculto.
-
-        Esperamos un poco antes de eliminar el formulario
-        temporal y mostramos el mensaje de confirmación.
-        -----------------------------------------------------
-        */
-
-        setTimeout(() => {
-            googleForm.remove();
-
-            setEnviando(false);
             setEnviado(true);
-        }, 1000);
+        } catch (error) {
+            console.error("Google Forms:", error);
+
+            setErrorEnvio(
+                "No hemos podido enviar tu confirmación. Revisa tu conexión e inténtalo de nuevo."
+            );
+        } finally {
+            setEnviando(false);
+        }
     }
 
     return (
@@ -460,6 +447,7 @@ export default function Confirmacion() {
                 font-herr-von-muellerhoff
                 text-black
                 bg-cover bg-center bg-no-repeat
+                pointer-events-auto
             "
             style = {{ backgroundImage: `
                 linear-gradient(to top, transparent 90%, #F3EFE4 100%),    
@@ -1441,6 +1429,18 @@ export default function Confirmacion() {
                             />
                         </div>
 
+                        {errorEnvio && (
+                            <p
+                                role="alert"
+                                className="
+                                    text-red-700
+                                    text-center
+                                "
+                            >
+                                {errorEnvio}
+                            </p>
+                        )}
+
                         {/* =================================================
                             BOTÓN
                         ================================================= */}
@@ -1516,28 +1516,6 @@ export default function Confirmacion() {
                     </motion.div>
                 )}
             </motion.div>
-
-            {/* =====================================================
-                IFRAME OCULTO PARA GOOGLE FORMS
-            ===================================================== */}
-<iframe
-    name="google-form-hidden-iframe"
-    title="Google Forms"
-    onLoad={() => {
-        console.log(
-            "Iframe cargado:",
-            new Date().toLocaleTimeString()
-        );
-    }}
-    style={{
-        position: "absolute",
-        width: "1px",
-        height: "1px",
-        border: "0",
-        opacity: 0,
-        pointerEvents: "none",
-    }}
-/>
         </motion.section>
     );
 }
