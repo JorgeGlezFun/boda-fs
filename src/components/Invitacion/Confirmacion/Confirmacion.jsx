@@ -523,7 +523,7 @@ export default function Confirmacion() {
                                         tracking-widest
                                     "
                                 >
-                                    Nombre
+                                    Nombre *
                                 </label>
 
                                 <input
@@ -561,7 +561,7 @@ export default function Confirmacion() {
                                         tracking-widest
                                     "
                                 >
-                                    Apellidos
+                                    Apellidos *
                                 </label>
 
                                 <input
@@ -603,7 +603,7 @@ export default function Confirmacion() {
                                     tracking-widest
                                 "
                             >
-                                ¿Vienes acompañado?
+                                ¿Vienes acompañado? *
                             </label>
 
                             <div
@@ -845,8 +845,8 @@ export default function Confirmacion() {
                                                     tracking-widest
                                                 "
                                             >
-                                                Acompañante{" "}
-                                                {index + 1}
+                                                Acompañante{" "} 
+                                                {index + 1} *
                                             </p>
 
                                             <div
@@ -1261,7 +1261,7 @@ export default function Confirmacion() {
                                         tracking-widest
                                     "
                                 >
-                                    Menú especial
+                                    Menú especial *
                                 </label>
 
                                 <select
@@ -1313,7 +1313,7 @@ export default function Confirmacion() {
                                         tracking-widest
                                     "
                                 >
-                                    ¿Necesitas autobús? (Desde Hinojos)
+                                    ¿Necesitas autobús? (Desde Hinojos) *
                                 </label>
 
                                 <div
@@ -1428,6 +1428,10 @@ export default function Confirmacion() {
                                 "
                             />
                         </div>
+
+                        <p 
+                            className="text-sm"
+                        >* Los campos marcados con asterisco son obligatorios.</p>
 
                         {errorEnvio && (
                             <p
