@@ -292,7 +292,7 @@ Error generating stack: `+e.message+`
                                 `,children:[(0,H.jsx)(`label`,{htmlFor:`nombre`,className:`
                                         uppercase
                                         tracking-widest
-                                    `,children:`Nombre`}),(0,H.jsx)(`input`,{type:`text`,id:`nombre`,name:`nombre`,required:!0,placeholder:`Tu nombre`,className:`
+                                    `,children:`Nombre *`}),(0,H.jsx)(`input`,{type:`text`,id:`nombre`,name:`nombre`,required:!0,placeholder:`Tu nombre`,className:`
                                         border
                                         border-[#4b6756]
                                         rounded-md
@@ -310,7 +310,7 @@ Error generating stack: `+e.message+`
                                 `,children:[(0,H.jsx)(`label`,{htmlFor:`apellidos`,className:`
                                         uppercase
                                         tracking-widest
-                                    `,children:`Apellidos`}),(0,H.jsx)(`input`,{type:`text`,id:`apellidos`,name:`apellidos`,required:!0,placeholder:`Tus apellidos`,className:`
+                                    `,children:`Apellidos *`}),(0,H.jsx)(`input`,{type:`text`,id:`apellidos`,name:`apellidos`,required:!0,placeholder:`Tus apellidos`,className:`
                                         border
                                         border-[#4b6756]
                                         rounded-md
@@ -328,7 +328,7 @@ Error generating stack: `+e.message+`
                             `,children:[(0,H.jsx)(`label`,{className:`
                                     uppercase
                                     tracking-widest
-                                `,children:`¿Vienes acompañado?`}),(0,H.jsxs)(`div`,{className:`
+                                `,children:`¿Vienes acompañado? *`}),(0,H.jsxs)(`div`,{className:`
                                     flex
                                     flex-row
                                     gap-4
@@ -398,7 +398,7 @@ Error generating stack: `+e.message+`
                                             `,children:[(0,H.jsxs)(`p`,{className:`
                                                     uppercase
                                                     tracking-widest
-                                                `,children:[`Acompañante`,` `,t+1]}),(0,H.jsxs)(`div`,{className:`
+                                                `,children:[`Acompañante`,` `,t+1,` *`]}),(0,H.jsxs)(`div`,{className:`
                                                     flex
                                                     flex-row
                                                     gap-4
@@ -541,7 +541,7 @@ Error generating stack: `+e.message+`
                                 `,children:[(0,H.jsx)(`label`,{htmlFor:`menu`,className:`
                                         uppercase
                                         tracking-widest
-                                    `,children:`Menú especial`}),(0,H.jsxs)(`select`,{id:`menu`,name:`menu`,className:`
+                                    `,children:`Menú especial *`}),(0,H.jsxs)(`select`,{id:`menu`,name:`menu`,className:`
                                         border
                                         border-[#4b6756]
                                         rounded-md
@@ -557,7 +557,7 @@ Error generating stack: `+e.message+`
                                 `,children:[(0,H.jsx)(`label`,{className:`
                                         uppercase
                                         tracking-widest
-                                    `,children:`¿Necesitas autobús? (Desde Hinojos)`}),(0,H.jsxs)(`div`,{className:`
+                                    `,children:`¿Necesitas autobús? (Desde Hinojos) *`}),(0,H.jsxs)(`div`,{className:`
                                         flex
                                         flex-row
                                         gap-4
@@ -606,7 +606,7 @@ Error generating stack: `+e.message+`
                                     outline-none
                                     resize-none
                                     placeholder:text-[#4b6756]/40
-                                `})]}),x&&(0,H.jsx)(`p`,{role:`alert`,className:`
+                                `})]}),(0,H.jsx)(`p`,{className:`text-sm`,children:`* Los campos marcados con asterisco son obligatorios.`}),x&&(0,H.jsx)(`p`,{role:`alert`,className:`
                                     text-red-700
                                     text-center
                                 `,children:x}),(0,H.jsx)(`button`,{type:`submit`,disabled:g,className:`
